@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<title>나윤 비서실 · 나나 본부</title>
+<style>
+  :root {
+    --bg: #F6F0E8;
+    --card: #FFFDF9;
+    --card-border: #E8DEC9;
+    --brown: #6E411E;
+    --brown-soft: #EFE5D8;
+    --text: #2A2018;
+    --muted: #7C6E60;
+    --green: #16A34A;
+    --green-bg: #EBF9F0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 16px 14px 40px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFE8CC;
+    border: 2px solid #F3C48D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 2px 6px rgba(110,65,30,0.12);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .brand .sub {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+  }
+  .dot-green {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+  }
+  .status-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .tab .ico { font-size: 17px; line-height: 1; }
+  .tab.active {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(110,65,30,0.22);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(80,55,30,0.04);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--brown-soft);
+    color: var(--brown);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .chip.toggle-on {
+    background: #FFF6E5;
+    border-color: #E7C38B;
+    color: #7A4B12;
+  }
+  .map-wrap {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    background: #F4E7D4;
+    box-shadow: 0 4px 14px rgba(80,55,30,0.08);
+  }
+  .map-wrap img {
+    width: 100%;
+    display: block;
+  }
+  .badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: rgba(255,253,249,0.94);
+    border: 1px solid #DFD2BF;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .badge:active { transform: translate(-50%, -50%) scale(0.95); }
+  .badge.boss {
+    background: rgba(74,43,19,0.93);
+    color: #FFFFFF;
+    border-color: #4A2B13;
+  }
+  .motion-on .badge {
+    animation: floaty 2.8s ease-in-out infinite;
+  }
+  .motion-on .badge:nth-child(even) { animation-delay: 0.7s; }
+  @keyframes floaty {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 3px)); }
+  }
+  .hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .routine-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .routine-title {
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .time-pill {
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .agenda-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #EFE7DA;
+  }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--brown);
+  }
+  .agenda-item.done .agenda-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--brown);
+    margin-top: 4px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.6;
+    background: #FFFFFF;
+    color: var(--text);
+    resize: vertical;
+  }
+  .save-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,10,0.42);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border-radius: 22px 22px 0 0;
+    padding: 20px 18px 28px;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.16);
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .close-btn {
+    border: none;
+    background: var(--brown-soft);
+    color: var(--brown);
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="avatar">🐑</div>
+      <div>
+        <h1>나윤 비서실</h1>
+        <div class="sub"><span class="dot-green"></span> 나윤님 전용 · 나나 본부</div>
+      </div>
+    </div>
+    <div class="status-pill"><span class="dot-green"></span> 가동 중</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="map"><span class="ico">🗺️</span>오피스 맵</div>
+    <div class="tab" data-tab="meeting"><span class="ico">💬</span>회의실</div>
+    <div class="tab" data-tab="work"><span class="ico">📋</span>작업실</div>
+    <div class="tab" data-tab="stats"><span class="ico">📊</span>비서현황</div>
+    <div class="tab" data-tab="memo"><span class="ico">📝</span>메모</div>
+  </div>
+
+  <!-- 1. 오피스 맵 -->
+  <div class="panel active" id="panel-map">
+    <div class="card">
+      <div class="tag">🐑 나윤 비서실 본부</div>
+      <h2>양 대표님, 직원 4명이 함께하고 있어요</h2>
+      <p>방이나 파트 배지를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
+    </div>
+
+    <div class="chips">
+      <button class="chip toggle-on" id="motionToggle">✨ 움직임 ON</button>
+      <div class="chip"><span class="dot-green"></span> 4개 파트 가동</div>
+      <div class="chip">🐑 대표 + 직원 4명</div>
+    </div>
+
+    <div class="map-wrap motion-on" id="officeMap">
+      <img src="./office-map.png"" alt="나윤 비서실 오피스 맵" />
+      <button class="badge boss" style="top:29%; left:45%;" data-part="boss">🎯 지휘실</button>
+      <button class="badge" style="top:67%; left:19%;" data-part="meeting">🏛️ 대회의실</button>
+      <button class="badge" style="top:62%; left:48%;" data-part="blog">✍️ 블로그·스레드</button>
+      <button class="badge" style="top:46%; left:68%;" data-part="points">💰 포인트·혜택</button>
+      <button class="badge" style="top:48%; left:28%;" data-part="home">🏠 가정·보험·지원</button>
+      <button class="badge" style="top:84%; left:68%;" data-part="lounge">☕ 라운지</button>
+    </div>
+    <div class="hint">배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
+  </div>
+
+  <!-- 2. 회의실 -->
+  <div class="panel" id="panel-meeting">
+    <div class="card">
+      <div class="tag">💬 회의실 · 결정 대기 안건</div>
+      <h2>대표님 확인이 필요한 안건</h2>
+      <p>체크해 두시면 다음 대화 때 바로 이어서 처리할 수 있어요.</p>
+    </div>
+    <div class="card" id="agendaList"></div>
+  </div>
+
+  <!-- 3. 작업실 -->
+  <div class="panel" id="panel-work">
+    <div class="card">
+      <div class="tag">📋 작업실 · 자동 가동 스케줄</div>
+      <h2>매일 돌아가는 정기 루틴</h2>
+      <p>나윤 님이 따로 챙기지 않으셔도 나나가 정해진 시각에 처리해요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">☀️ 아침 종합 브리핑</div>
+        <div class="time-pill">매일 07:00</div>
+      </div>
+      <p>우리 동네 날씨·미세먼지, 오늘 챙길 일정과 생활 정보를 매일 아침 정리해 보고해요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">🟢 네이버페이 출석·클릭 적립</div>
+        <div class="time-pill">매일 09:10</div>
+      </div>
+      <p>무료 적립 미션만 골라 매일 대신 눌러요. 유료 가입·개인정보 제공 미션은 건너뛰어요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">📝 애드포스트 재검수 알림</div>
+        <div class="time-pill">12/01 · 01/04 10:00</div>
+      </div>
+      <p>전월 활동량 기준에 맞춰 12월 초, 1월 초 재검수 타이밍에 딱 맞춰 알려드려요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">🎯 탐색 탭 맞춤 제안 점검</div>
+        <div class="time-pill">매일 새벽</div>
+      </div>
+      <p>한부모가족 신청, 장려금, 연말정산 등 나윤 님께 필요한 일을 탐색 탭에 올려둬요.</p>
+    </div>
+  </div>
+
+  <!-- 4. 비서현황 -->
+  <div class="panel" id="panel-stats">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">가동 중인 정기 루틴</div>
+        <div class="stat-num">4개</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">네이버페이 누적 (11월)</div>
+        <div class="stat-num">3,889원</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag">📊 최근 처리 완료 기록</div>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 블로그 서로이웃 5명 수락 및 최신글 1줄 공감 댓글 5건 완료</p>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 여행지 일출 블로그 초안 + 연보라 모바일 배경이미지 3차 완성</p>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 쿠팡 리뷰관리 9건 확인 및 동네 병원 실손24 미참여 확인</p>
+      <p style="margin-bottom:8px;"><b>11/27 (금)</b> · 삼성화재 가족 실손보험 청구 완료 (심사 대기)</p>
+      <p style="margin-bottom:8px;"><b>11/27 (금)</b> · 정부24 혜택알리미 조회 및 한부모가족 모의계산 완료</p>
+      <p><b>11/27 (금)</b> · 맛집 블로그 초안 작성</p>
+    </div>
+  </div>
+
+  <!-- 5. 메모 -->
+  <div class="panel" id="panel-memo">
+    <div class="card">
+      <div class="tag">📝 비서실 공유 메모</div>
+      <h2>대표님 메모장</h2>
+      <p style="margin-bottom:10px;">이 기기 브라우저에 자동 저장돼요.</p>
+      <textarea id="memoBox"></textarea>
+      <div class="save-note" id="saveNote"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-top">
+      <h3 id="modalTitle" style="margin:0; font-size:17px;"></h3>
+      <button class="close-btn" id="closeModal">닫기</button>
+    </div>
+    <div id="modalBody" style="font-size:13.5px; color:var(--muted); line-height:1.6;"></div>
+  </div>
+</div>
+
+<script>
+  const parts = {
+    boss: {
+      title: "🐑 지휘실 · 양 대표님 & 나나",
+      body: "나윤 님의 모든 일상 행정과 루틴을 총괄하고 있어요.<br><br>• 현재 상태: <b>레벨 2 · 에너지 61/100</b><br>• 오늘 완료: 블로그 이웃 5명 수락·댓글, 여행지 초안, 배경이미지 제작"
+    },
+    meeting: {
+      title: "🏛️ 대회의실 · 결정 대기 안건",
+      body: "• 한부모가족 복지로 온라인 신청 (주말/저녁 진행)<br>• KT 장기고객 쿠폰드림 6장 선택<br>• 블로그 주력 주제 및 스레드 연동 방향<br>• K-패스 본인인증 & 구독 해지 메일 연결"
+    },
+    blog: {
+      title: "🐶 강아지 · 블로그·스레드",
+      body: "• 블로그: <b>나나의 작은세상</b><br>• 문체 규칙: 마침표·느낌표·이모지·ㅋㅋ/ㅎㅎ 미사용, 초안만 작성<br>• 애드포스트 재검수 알림: 12/01 · 01/04 오전 10시 예약됨"
+    },
+    points: {
+      title: "🐱 고양이 · 포인트·혜택",
+      body: "• 매일 09:10 네이버페이 무료 적립 (현재 3,889원)<br>• 정부24 혜택알리미: 신청 가능 3건(장려금·지역화폐·휴양콘도) 확인 완료<br>• 쿠팡·네이버 리뷰 적립 현황 점검 완료"
+    },
+    home: {
+      title: "🐯 호랑이 · 가정·보험·지원",
+      body: "• 삼성화재 실손보험 청구 심사 대기<br>• 한부모가족 온라인 신청 준비 (모의계산 통과)<br>• 동네 날씨·미세먼지 매일 아침 확인"
+    },
+    schedule: {
+      title: "📅 일정 · 알림 파트",
+      body: "• 매일 07:00 아침 브리핑 (날씨·미세먼지·오늘 할 일)<br>• 매일 09:10 네이버페이 출석·클릭 적립<br>• 12/01 · 01/04 10:00 애드포스트 재검수 알림"
+    },
+    lounge: {
+      title: "🐿️ 다람쥐 · 라운지 휴식",
+      body: "운세·타로·심리테스트나 가벼운 수다, 버블 먹이주기는 여기서 쉬어가면서 해요! 오늘 운세는 연보라색·숫자 3, 타로는 '별(The Star)' 정방향이었어요."
+    }
+  };
+
+  const defaultAgendas = [
+    { id: "a1", text: "복지로에서 한부모가족 온라인 신청 진행하기 (주말/저녁)", done: false },
+    { id: "a2", text: "KT 장기고객 쿠폰드림 6장 어떤 혜택으로 쓸지 고르기", done: false },
+    { id: "a3", text: "여행지 일출 블로그 제목 5개 중 하나 고르기", done: false },
+    { id: "a4", text: "스레드 수익화 방향(블로그 유입 vs 제휴) 정하기", done: false },
+    { id: "a5", text: "K-패스 본인인증 & 구독 해지용 메일 연결하기", done: false }
+  ];
+
+  const defaultMemo = `[블로그 규칙]
+- 초안만 작성, 발행은 내가 직접
+- 마침표, 느낌표, :), ㅋㅋ, ㅎㅎ 미사용
+- 적립용 계정과 블로그 계정 분리
+
+[동네 생활]
+- 우리 동네 날씨·미세먼지 매일 07:00 브리핑
+
+[보험/지원금]
+- 삼성화재 실손보험 청구 심사 대기 중
+- 한부모가족 온라인 신청 준비하기`;
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      document.getElementById("panel-" + t.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Motion toggle
+  const motionBtn = document.getElementById("motionToggle");
+  const officeMap = document.getElementById("officeMap");
+  motionBtn.addEventListener("click", () => {
+    const on = officeMap.classList.toggle("motion-on");
+    motionBtn.classList.toggle("toggle-on", on);
+    motionBtn.textContent = on ? "✨ 움직임 ON" : "✨ 움직임 OFF";
+  });
+
+  // Modal
+  const modalBg = document.getElementById("modalBg");
+  document.querySelectorAll(".badge").forEach(b => {
+    b.addEventListener("click", () => {
+      const p = parts[b.dataset.part];
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalBody").innerHTML = p.body;
+      modalBg.classList.add("open");
+    });
+  });
+  document.getElementById("closeModal").addEventListener("click", () => modalBg.classList.remove("open"));
+  modalBg.addEventListener("click", (e) => { if (e.target === modalBg) modalBg.classList.remove("open"); });
+
+  // Agendas
+  const savedAgendas = JSON.parse(localStorage.getItem("nayun_agendas") || "null") || defaultAgendas;
+  const agendaList = document.getElementById("agendaList");
+  function renderAgendas() {
+    agendaList.innerHTML = "";
+    savedAgendas.forEach(item => {
+      const row = document.createElement("label");
+      row.className = "agenda-item" + (item.done ? " done" : "");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = item.done;
+      cb.addEventListener("change", () => {
+        item.done = cb.checked;
+        localStorage.setItem("nayun_agendas", JSON.stringify(savedAgendas));
+        renderAgendas();
+      });
+      const span = document.createElement("span");
+      span.className = "agenda-text";
+      span.textContent = item.text;
+      row.appendChild(cb);
+      row.appendChild(span);
+      agendaList.appendChild(row);
+    });
+  }
+  renderAgendas();
+
+  // Memo
+  const memoBox = document.getElementById("memoBox");
+  const saveNote = document.getElementById("saveNote");
+  memoBox.value = localStorage.getItem("nayun_memo") || defaultMemo;
+  memoBox.addEventListener("input", () => {
+    localStorage.setItem("nayun_memo", memoBox.value);
+    saveNote.textContent = "자동 저장됨 ✓";
+    setTimeout(() => { saveNote.textContent = ""; }, 1500);
+  });
+</script>
+</body>
+</html>
