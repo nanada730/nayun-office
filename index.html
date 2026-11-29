@@ -16,6 +16,8 @@
     --muted: #7C6E60;
     --green: #16A34A;
     --green-bg: #EBF9F0;
+    --blue: #2563EB;
+    --blue-bg: #EAF1FE;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -86,6 +88,13 @@
     align-items: center;
     gap: 6px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .update-line {
+    margin: -4px 0 12px;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
   }
   .tabs {
     display: grid;
@@ -239,6 +248,10 @@
     border-radius: 999px;
     white-space: nowrap;
   }
+  .time-pill.blue {
+    background: var(--blue-bg);
+    color: var(--blue);
+  }
   .agenda-item {
     display: flex;
     align-items: flex-start;
@@ -257,6 +270,13 @@
     text-decoration: line-through;
     color: var(--muted);
   }
+  .agenda-text em {
+    display: block;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
   .stat-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -269,11 +289,22 @@
     border-radius: 16px;
     padding: 13px 14px;
   }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
   .stat-num {
     font-size: 20px;
     font-weight: 800;
     color: var(--brown);
     margin-top: 4px;
+  }
+  .stat-num small {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 4px;
   }
   textarea {
     width: 100%;
@@ -336,11 +367,13 @@
       <div class="avatar">🐑</div>
       <div>
         <h1>나윤 비서실</h1>
-        <div class="sub"><span class="dot-green"></span> 나윤님 전용 · 나나 본부</div>
+        <div class="sub"><span class="dot-green"></span> 대표님 전용 · 나나 본부</div>
       </div>
     </div>
     <div class="status-pill"><span class="dot-green"></span> 가동 중</div>
   </div>
+
+  <div class="update-line">🕒 최신 업데이트 2026-11-29 12:25</div>
 
   <div class="tabs">
     <div class="tab active" data-tab="map"><span class="ico">🗺️</span>오피스 맵</div>
@@ -360,12 +393,12 @@
 
     <div class="chips">
       <button class="chip toggle-on" id="motionToggle">✨ 움직임 ON</button>
-      <div class="chip"><span class="dot-green"></span> 4개 파트 가동</div>
+      <div class="chip"><span class="dot-green"></span> 정기 루틴 7개 가동</div>
       <div class="chip">🐑 대표 + 직원 4명</div>
     </div>
 
     <div class="map-wrap motion-on" id="officeMap">
-      <img src="./office-map.png"" alt="나윤 비서실 오피스 맵" />
+      <img src="./office-map.png" alt="나윤 비서실 오피스 맵" />
       <button class="badge boss" style="top:29%; left:45%;" data-part="boss">🎯 지휘실</button>
       <button class="badge" style="top:67%; left:19%;" data-part="meeting">🏛️ 대회의실</button>
       <button class="badge" style="top:62%; left:48%;" data-part="blog">✍️ 블로그·스레드</button>
@@ -390,8 +423,8 @@
   <div class="panel" id="panel-work">
     <div class="card">
       <div class="tag">📋 작업실 · 자동 가동 스케줄</div>
-      <h2>매일 돌아가는 정기 루틴</h2>
-      <p>나윤 님이 따로 챙기지 않으셔도 나나가 정해진 시각에 처리해요.</p>
+      <h2>매일 돌아가는 정기 루틴 7개</h2>
+      <p>따로 챙기지 않으셔도 나나가 정해진 시각에 순서대로 처리하고 보고해요.</p>
     </div>
 
     <div class="card">
@@ -399,31 +432,62 @@
         <div class="routine-title">☀️ 아침 종합 브리핑</div>
         <div class="time-pill">매일 07:00</div>
       </div>
-      <p>우리 동네 날씨·미세먼지, 오늘 챙길 일정과 생활 정보를 매일 아침 정리해 보고해요.</p>
+      <p>우리 동네 날씨·미세먼지, 오늘 일정과 지역 소식, 주말에 다녀오기 좋은 곳까지 아침에 정리해 보고해요.</p>
     </div>
 
     <div class="card">
       <div class="routine-head">
         <div class="routine-title">🟢 네이버페이 출석·클릭 적립</div>
-        <div class="time-pill">매일 09:10</div>
+        <div class="time-pill">매일 08:20</div>
       </div>
-      <p>무료 적립 미션만 골라 매일 대신 눌러요. 유료 가입·개인정보 제공 미션은 건너뛰어요.</p>
+      <p>무료 적립 미션만 골라 대신 눌러요. 유료 가입·개인정보 제공 미션은 건너뛰고, 11/29부터 09:10에서 08:20으로 앞당겼어요.</p>
     </div>
 
     <div class="card">
       <div class="routine-head">
-        <div class="routine-title">📝 애드포스트 재검수 알림</div>
-        <div class="time-pill">12/01 · 01/04 10:00</div>
+        <div class="routine-title">🔵 레뷰 매일 출석체크</div>
+        <div class="time-pill">매일 09:20</div>
       </div>
-      <p>전월 활동량 기준에 맞춰 12월 초, 1월 초 재검수 타이밍에 딱 맞춰 알려드려요.</p>
+      <p>레뷰 출석체크를 매일 대신 눌러서 응모권·포인트를 챙겨요.</p>
     </div>
 
     <div class="card">
       <div class="routine-head">
-        <div class="routine-title">🎯 탐색 탭 맞춤 제안 점검</div>
-        <div class="time-pill">매일 새벽</div>
+        <div class="routine-title">🎁 체험단 오늘마감 신청</div>
+        <div class="time-pill">매일 09:40</div>
       </div>
-      <p>한부모가족 신청, 장려금, 연말정산 등 나윤 님께 필요한 일을 탐색 탭에 올려둬요.</p>
+      <p>스타일씨·세이뷰·리뷰노트의 그날 마감 공고 중 자기부담 0원·100% 페이백만 신청해요. 쿠팡 와우 전용 공고도 함께 봐요. 결제는 당첨된 뒤 대표님이 해요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">💼 맞춤 채용 공고 확인</div>
+        <div class="time-pill">매일 10:00</div>
+      </div>
+      <p>사무·쇼핑몰 관리·경리·CS 공고를 경력 8년 기준으로 추려요. 양주·의정부·포천과 1호선으로 다니기 편한 서울까지 보고, 새 공고만 골라 알려드려요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">🏠 맞춤 임대 공고 확인</div>
+        <div class="time-pill">매일 10:30</div>
+      </div>
+      <p>양주·경기북부의 LH·GH 전세임대·매입임대 공고를 매일 확인해서 신청 가능한 게 뜨면 바로 알려드려요.</p>
+    </div>
+
+    <div class="card">
+      <div class="routine-head">
+        <div class="routine-title">🏢 비서실 대시보드 자동 업데이트</div>
+        <div class="time-pill">매일 10:40</div>
+      </div>
+      <p>아침 루틴이 끝나면 이 페이지를 그날 현황으로 다시 올려요. 그래서 항상 최신 상태로 볼 수 있어요.</p>
+    </div>
+
+    <div class="card">
+      <div class="tag">⏰ 예약된 알림 · 발표 확인</div>
+      <p style="margin-bottom:8px;"><b>📝 애드포스트 재검수 알림</b> · 12/1(화) · 1/4(일) 오전 10:00</p>
+      <p style="margin-bottom:8px;"><b>🏆 공공기관 퀴즈 8건 당첨자 발표 확인</b> · 12/2 · 12/4 · 12/7 · 12/31</p>
+      <p><b>🎁 체험단 발표 확인</b> · 11/30부터 레뷰·스타일씨·세이뷰 순서대로</p>
     </div>
   </div>
 
@@ -431,23 +495,42 @@
   <div class="panel" id="panel-stats">
     <div class="stat-grid">
       <div class="stat-box">
-        <div style="font-size:12px; color:var(--muted); font-weight:700;">가동 중인 정기 루틴</div>
-        <div class="stat-num">4개</div>
+        <div class="stat-label">가동 중인 정기 루틴</div>
+        <div class="stat-num">7개<small>매일</small></div>
       </div>
       <div class="stat-box">
-        <div style="font-size:12px; color:var(--muted); font-weight:700;">네이버페이 누적 (11월)</div>
-        <div class="stat-num">3,889원</div>
+        <div class="stat-label">네이버페이 잔액 (11/29)</div>
+        <div class="stat-num">2,189원</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">쿠팡 리뷰 점수</div>
+        <div class="stat-num">729점<small>3점 → 729점</small></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">응모한 퀴즈 이벤트</div>
+        <div class="stat-num">8건<small>발표 대기</small></div>
       </div>
     </div>
 
     <div class="card">
+      <div class="tag">📌 진행 중 · 기다리는 중</div>
+      <p style="margin-bottom:8px;"><b>한부모가족지원·복지멤버십</b> · 복지로 신청 제출 완료, 관할 주민센터 접수 대기</p>
+      <p style="margin-bottom:8px;"><b>가족 실손보험</b> · 청구 접수 완료, 심사 결과 대기</p>
+      <p style="margin-bottom:8px;"><b>맞춤 채용 공고 10건</b> · 1차 조회 완료, 지원할 공고 선택 대기</p>
+      <p style="margin-bottom:8px;"><b>KT 장기고객 쿠폰 6장</b> · 어떤 혜택으로 쓸지 선택 대기</p>
+      <p><b>스레드 새 계정</b> · 프로필 소개글과 첫 주 글 5개 준비 완료, 계정 만들면 이어서 진행</p>
+    </div>
+
+    <div class="card">
       <div class="tag">📊 최근 처리 완료 기록</div>
-      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 블로그 서로이웃 5명 수락 및 최신글 1줄 공감 댓글 5건 완료</p>
-      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 여행지 일출 블로그 초안 + 연보라 모바일 배경이미지 3차 완성</p>
-      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 쿠팡 리뷰관리 9건 확인 및 동네 병원 실손24 미참여 확인</p>
-      <p style="margin-bottom:8px;"><b>11/27 (금)</b> · 삼성화재 가족 실손보험 청구 완료 (심사 대기)</p>
-      <p style="margin-bottom:8px;"><b>11/27 (금)</b> · 정부24 혜택알리미 조회 및 한부모가족 모의계산 완료</p>
-      <p><b>11/27 (금)</b> · 맛집 블로그 초안 작성</p>
+      <p style="margin-bottom:8px;"><b>11/29 (일)</b> · 체험단 오늘마감 13건 신청 (스타일씨 11건·세이뷰 1건·리뷰노트 1건), 스타일씨 제공형 배송지 등록 완료</p>
+      <p style="margin-bottom:8px;"><b>11/29 (일)</b> · 맞춤 채용 공고 10건 조회, 매일 10:00 자동 확인 등록</p>
+      <p style="margin-bottom:8px;"><b>11/29 (일)</b> · 양주·경기북부 임대 공고 확인 (이번 LH 신혼·신생아 매입임대는 대상 아님)</p>
+      <p style="margin-bottom:8px;"><b>11/29 (일)</b> · 의정부 동네식당 블로그 초안 작성 (본문 1,464자, 검색 유입 구조 반영)</p>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 쿠팡 미작성 리뷰 8건 작성 완료 (리뷰 점수 3점 → 729점)</p>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 블로그 서로이웃 5명 수락 및 최신글 공감 댓글 5건, 애견카페 5곳 비교 초안</p>
+      <p style="margin-bottom:8px;"><b>11/28 (토)</b> · 공공기관 퀴즈 이벤트 8건 응모 완료</p>
+      <p><b>11/27 (금)</b> · 정부24 혜택알리미 조회, 한부모가족지원 신청, 실손보험 청구 접수</p>
     </div>
   </div>
 
@@ -476,28 +559,28 @@
 <script>
   const parts = {
     boss: {
-      title: "🐑 지휘실 · 양 대표님 & 나나",
-      body: "나윤 님의 모든 일상 행정과 루틴을 총괄하고 있어요.<br><br>• 현재 상태: <b>레벨 2 · 에너지 61/100</b><br>• 오늘 완료: 블로그 이웃 5명 수락·댓글, 여행지 초안, 배경이미지 제작"
+      title: "🐑 지휘실 · 대표님 & 나나",
+      body: "대표님의 일상 행정과 루틴을 총괄하고 있어요.<br><br>• 오늘 루틴: <b>7개 중 5개 완료</b> (브리핑·네이버 출석·레뷰 출석·체험단·채용/임대 확인)<br>• 매일 10:40에 이 페이지를 그날 현황으로 자동 업데이트해요<br>• 오늘 완료: 체험단 13건 신청, 채용 공고 10건, 임대 공고 확인, 블로그 초안"
     },
     meeting: {
       title: "🏛️ 대회의실 · 결정 대기 안건",
-      body: "• 한부모가족 복지로 온라인 신청 (주말/저녁 진행)<br>• KT 장기고객 쿠폰드림 6장 선택<br>• 블로그 주력 주제 및 스레드 연동 방향<br>• K-패스 본인인증 & 구독 해지 메일 연결"
+      body: "• 맞춤 채용 공고 10건 중 지원할 곳 고르기<br>• KT 장기고객 쿠폰 6장 혜택 선택<br>• 스레드 새 계정 아이디 정하고 첫 글 올리기<br>• 블로그 초안 발행 (발행은 대표님이 직접)<br>• 한부모가족지원 접수 결과 확인"
     },
     blog: {
       title: "🐶 강아지 · 블로그·스레드",
-      body: "• 블로그: <b>나나의 작은세상</b><br>• 문체 규칙: 마침표·느낌표·이모지·ㅋㅋ/ㅎㅎ 미사용, 초안만 작성<br>• 애드포스트 재검수 알림: 12/01 · 01/04 오전 10시 예약됨"
+      body: "• 블로그: 초안까지 나나가 작성, 발행은 대표님이 직접<br>• 문체 규칙: 대표님 말투 그대로, 모바일 줄바꿈, 본문 1,000자 이상(공백 제외)<br>• 대기 중인 초안: 애견카페 5곳 비교, 의정부 동네식당 후기(1,464자)<br>• 스레드: 정보성 + 수익화 결로 새 계정 준비, 프로필·첫 주 글 5개 완료<br>• 애드포스트 재검수 알림: 12/1 · 1/4 오전 10시"
     },
     points: {
       title: "🐱 고양이 · 포인트·혜택",
-      body: "• 매일 09:10 네이버페이 무료 적립 (현재 3,889원)<br>• 정부24 혜택알리미: 신청 가능 3건(장려금·지역화폐·휴양콘도) 확인 완료<br>• 쿠팡·네이버 리뷰 적립 현황 점검 완료"
+      body: "• 네이버페이 매일 08:20 출석·클릭 적립 (현재 잔액 <b>2,189원</b>)<br>• 11/29은 적립 페이지가 비어 0원, 11/27엔 431원 적립<br>• 정부24 혜택알리미 신청 가능 3건 확인<br>• 공공기관 퀴즈 8건 응모 완료, 발표 대기"
     },
     home: {
       title: "🐯 호랑이 · 가정·보험·지원",
-      body: "• 삼성화재 실손보험 청구 심사 대기<br>• 한부모가족 온라인 신청 준비 (모의계산 통과)<br>• 동네 날씨·미세먼지 매일 아침 확인"
+      body: "• 한부모가족지원·복지멤버십: 복지로 제출 완료, 관할 주민센터 접수 대기<br>• 가족 실손보험: 청구 접수 완료, 심사 결과 대기<br>• 임대: 이번 LH 신혼·신생아 매입임대는 대상 아님, GH 기존주택 전세임대와 12월 공고 확인 중<br>• 매일 아침 우리 동네 날씨·미세먼지 확인"
     },
     schedule: {
       title: "📅 일정 · 알림 파트",
-      body: "• 매일 07:00 아침 브리핑 (날씨·미세먼지·오늘 할 일)<br>• 매일 09:10 네이버페이 출석·클릭 적립<br>• 12/01 · 01/04 10:00 애드포스트 재검수 알림"
+      body: "• 매일 07:00 아침 브리핑<br>• 매일 08:20 네이버페이 출석·클릭 적립<br>• 매일 09:20 레뷰 출석체크<br>• 매일 09:40 체험단 오늘마감 신청<br>• 매일 10:00 맞춤 채용 공고<br>• 매일 10:30 맞춤 임대 공고<br>• 매일 10:40 비서실 자동 업데이트<br>• 12/1 · 1/4 10:00 애드포스트 재검수 알림"
     },
     lounge: {
       title: "🐿️ 다람쥐 · 라운지 휴식",
@@ -506,24 +589,29 @@
   };
 
   const defaultAgendas = [
-    { id: "a1", text: "복지로에서 한부모가족 온라인 신청 진행하기 (주말/저녁)", done: false },
-    { id: "a2", text: "KT 장기고객 쿠폰드림 6장 어떤 혜택으로 쓸지 고르기", done: false },
-    { id: "a3", text: "여행지 일출 블로그 제목 5개 중 하나 고르기", done: false },
-    { id: "a4", text: "스레드 수익화 방향(블로그 유입 vs 제휴) 정하기", done: false },
-    { id: "a5", text: "K-패스 본인인증 & 구독 해지용 메일 연결하기", done: false }
+    { id: "a1", text: "맞춤 채용 공고 10건 중 지원할 곳 고르기", sub: "사무·쇼핑몰 관리·경리·CS / 경력 8년", done: false },
+    { id: "a2", text: "KT 장기고객 쿠폰 6장 혜택 선택하기", sub: "어떤 혜택으로 쓸지", done: false },
+    { id: "a3", text: "스레드 새 계정 만들고 아이디 정하기", sub: "프로필 소개글·첫 주 글 5개 준비 완료", done: false },
+    { id: "a4", text: "의정부 동네식당 블로그 글 발행하기", sub: "초안 완료 · 발행은 직접", done: false },
+    { id: "a5", text: "한부모가족지원 접수 결과 확인하기", sub: "관할 주민센터 접수 대기", done: false }
   ];
 
   const defaultMemo = `[블로그 규칙]
 - 초안만 작성, 발행은 내가 직접
-- 마침표, 느낌표, :), ㅋㅋ, ㅎㅎ 미사용
+- 내 말투 그대로, 모바일 줄바꿈
+- 본문 1,000자 이상 (공백 제외)
 - 적립용 계정과 블로그 계정 분리
 
 [동네 생활]
 - 우리 동네 날씨·미세먼지 매일 07:00 브리핑
 
 [보험/지원금]
-- 삼성화재 실손보험 청구 심사 대기 중
-- 한부모가족 온라인 신청 준비하기`;
+- 가족 실손보험 청구 심사 대기 중
+- 한부모가족지원 접수 결과 기다리는 중
+
+[일자리]
+- 사무·쇼핑몰·경리·CS / 양주·의정부·포천·1호선권
+- 희망 연봉 3,500~4,000만원`;
 
   // Tabs
   document.querySelectorAll(".tab").forEach(t => {
@@ -558,7 +646,7 @@
   modalBg.addEventListener("click", (e) => { if (e.target === modalBg) modalBg.classList.remove("open"); });
 
   // Agendas
-  const savedAgendas = JSON.parse(localStorage.getItem("nayun_agendas") || "null") || defaultAgendas;
+  const savedAgendas = JSON.parse(localStorage.getItem("nayun_agendas_v2") || "null") || defaultAgendas;
   const agendaList = document.getElementById("agendaList");
   function renderAgendas() {
     agendaList.innerHTML = "";
@@ -570,12 +658,17 @@
       cb.checked = item.done;
       cb.addEventListener("change", () => {
         item.done = cb.checked;
-        localStorage.setItem("nayun_agendas", JSON.stringify(savedAgendas));
+        localStorage.setItem("nayun_agendas_v2", JSON.stringify(savedAgendas));
         renderAgendas();
       });
       const span = document.createElement("span");
       span.className = "agenda-text";
       span.textContent = item.text;
+      if (item.sub) {
+        const em = document.createElement("em");
+        em.textContent = item.sub;
+        span.appendChild(em);
+      }
       row.appendChild(cb);
       row.appendChild(span);
       agendaList.appendChild(row);
